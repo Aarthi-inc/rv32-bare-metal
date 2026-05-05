@@ -1,0 +1,193 @@
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/drivers/adc.o
+ .data          0x00000000        0x0 build/drivers/adc.o
+ .bss           0x00000000        0x0 build/drivers/adc.o
+ .debug_line    0x00000000        0x0 build/drivers/adc.o
+ .debug_str     0x00000000       0x8f build/drivers/adc.o
+ .debug_line_str
+                0x00000000       0x4f build/drivers/adc.o
+ .comment       0x00000000       0x23 build/drivers/adc.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/adc.o
+ .text          0x00000000        0x0 build/drivers/gpio.o
+ .data          0x00000000        0x0 build/drivers/gpio.o
+ .bss           0x00000000        0x0 build/drivers/gpio.o
+ .debug_line    0x00000000        0x0 build/drivers/gpio.o
+ .debug_str     0x00000000       0x8f build/drivers/gpio.o
+ .debug_line_str
+                0x00000000       0x50 build/drivers/gpio.o
+ .comment       0x00000000       0x23 build/drivers/gpio.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/gpio.o
+ .text          0x00000000        0x0 build/drivers/rcc.o
+ .data          0x00000000        0x0 build/drivers/rcc.o
+ .bss           0x00000000        0x0 build/drivers/rcc.o
+ .debug_line    0x00000000        0x0 build/drivers/rcc.o
+ .debug_str     0x00000000       0x8f build/drivers/rcc.o
+ .debug_line_str
+                0x00000000       0x4f build/drivers/rcc.o
+ .comment       0x00000000       0x23 build/drivers/rcc.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/rcc.o
+ .text          0x00000000        0x0 build/drivers/spi.o
+ .data          0x00000000        0x0 build/drivers/spi.o
+ .bss           0x00000000        0x0 build/drivers/spi.o
+ .debug_line    0x00000000        0x0 build/drivers/spi.o
+ .debug_str     0x00000000       0x8f build/drivers/spi.o
+ .debug_line_str
+                0x00000000       0x4f build/drivers/spi.o
+ .comment       0x00000000       0x23 build/drivers/spi.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/spi.o
+ .text          0x00000000        0x0 build/drivers/timer.o
+ .data          0x00000000        0x0 build/drivers/timer.o
+ .bss           0x00000000        0x0 build/drivers/timer.o
+ .debug_line    0x00000000        0x0 build/drivers/timer.o
+ .debug_str     0x00000000       0x8f build/drivers/timer.o
+ .debug_line_str
+                0x00000000       0x51 build/drivers/timer.o
+ .comment       0x00000000       0x23 build/drivers/timer.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/timer.o
+ .text          0x00000000        0x0 build/drivers/uart.o
+ .data          0x00000000        0x0 build/drivers/uart.o
+ .bss           0x00000000        0x0 build/drivers/uart.o
+ .debug_line    0x00000000        0x0 build/drivers/uart.o
+ .debug_str     0x00000000       0x8f build/drivers/uart.o
+ .debug_line_str
+                0x00000000       0x50 build/drivers/uart.o
+ .comment       0x00000000       0x23 build/drivers/uart.o
+ .riscv.attributes
+                0x00000000       0x3d build/drivers/uart.o
+ .text          0x00000000        0x0 build/lib/cobs.o
+ .data          0x00000000        0x0 build/lib/cobs.o
+ .bss           0x00000000        0x0 build/lib/cobs.o
+ .debug_line    0x00000000        0x0 build/lib/cobs.o
+ .debug_str     0x00000000       0x8f build/lib/cobs.o
+ .debug_line_str
+                0x00000000       0x4c build/lib/cobs.o
+ .comment       0x00000000       0x23 build/lib/cobs.o
+ .riscv.attributes
+                0x00000000       0x3d build/lib/cobs.o
+ .text          0x00000000        0x0 build/lib/iir_filter.o
+ .data          0x00000000        0x0 build/lib/iir_filter.o
+ .bss           0x00000000        0x0 build/lib/iir_filter.o
+ .debug_line    0x00000000        0x0 build/lib/iir_filter.o
+ .debug_str     0x00000000       0x8f build/lib/iir_filter.o
+ .debug_line_str
+                0x00000000       0x52 build/lib/iir_filter.o
+ .comment       0x00000000       0x23 build/lib/iir_filter.o
+ .riscv.attributes
+                0x00000000       0x3d build/lib/iir_filter.o
+ .text          0x00000000        0x0 build/lib/ring_buffer.o
+ .data          0x00000000        0x0 build/lib/ring_buffer.o
+ .bss           0x00000000        0x0 build/lib/ring_buffer.o
+ .debug_line    0x00000000        0x0 build/lib/ring_buffer.o
+ .debug_str     0x00000000       0x8f build/lib/ring_buffer.o
+ .debug_line_str
+                0x00000000       0x53 build/lib/ring_buffer.o
+ .comment       0x00000000       0x23 build/lib/ring_buffer.o
+ .riscv.attributes
+                0x00000000       0x3d build/lib/ring_buffer.o
+ .text          0x00000000        0x0 build/app/fault_handler.o
+ .data          0x00000000        0x0 build/app/fault_handler.o
+ .bss           0x00000000        0x0 build/app/fault_handler.o
+ .debug_line    0x00000000        0x0 build/app/fault_handler.o
+ .debug_str     0x00000000       0x8f build/app/fault_handler.o
+ .debug_line_str
+                0x00000000       0x55 build/app/fault_handler.o
+ .comment       0x00000000       0x23 build/app/fault_handler.o
+ .riscv.attributes
+                0x00000000       0x3d build/app/fault_handler.o
+ .text          0x00000000        0x0 build/app/main.o
+ .data          0x00000000        0x0 build/app/main.o
+ .bss           0x00000000        0x0 build/app/main.o
+ .debug_line    0x00000000        0x0 build/app/main.o
+ .debug_str     0x00000000       0x8f build/app/main.o
+ .debug_line_str
+                0x00000000       0x4c build/app/main.o
+ .comment       0x00000000       0x23 build/app/main.o
+ .riscv.attributes
+                0x00000000       0x3d build/app/main.o
+ .text          0x00000000        0x0 build/app/telemetry.o
+ .data          0x00000000        0x0 build/app/telemetry.o
+ .bss           0x00000000        0x0 build/app/telemetry.o
+ .debug_line    0x00000000        0x0 build/app/telemetry.o
+ .debug_str     0x00000000       0x8f build/app/telemetry.o
+ .debug_line_str
+                0x00000000       0x51 build/app/telemetry.o
+ .comment       0x00000000       0x23 build/app/telemetry.o
+ .riscv.attributes
+                0x00000000       0x3d build/app/telemetry.o
+ .text          0x00000000        0x0 build/startup/crt0.o
+ .data          0x00000000        0x0 build/startup/crt0.o
+ .bss           0x00000000        0x0 build/startup/crt0.o
+ .riscv.attributes
+                0x00000000       0x3b build/startup/crt0.o
+ .text          0x00000000        0x0 build/startup/vectors.o
+ .data          0x00000000        0x0 build/startup/vectors.o
+ .bss           0x00000000        0x0 build/startup/vectors.o
+ .riscv.attributes
+                0x00000000       0x3b build/startup/vectors.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x20000000         0x00010000         xr
+SRAM             0x20010000         0x00010000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/drivers/adc.o
+LOAD build/drivers/gpio.o
+LOAD build/drivers/rcc.o
+LOAD build/drivers/spi.o
+LOAD build/drivers/timer.o
+LOAD build/drivers/uart.o
+LOAD build/lib/cobs.o
+LOAD build/lib/iir_filter.o
+LOAD build/lib/ring_buffer.o
+LOAD build/app/fault_handler.o
+LOAD build/app/main.o
+LOAD build/app/telemetry.o
+LOAD build/startup/crt0.o
+LOAD build/startup/vectors.o
+                0x00002000                        _stack_size = 0x2000
+
+.text           0x20000000        0x0
+ *(.text.init)
+ *(.text .text.*)
+ *(.rodata .rodata.*)
+                0x20000000                        . = ALIGN (0x4)
+                [0x00000000]                      _sidata = LOADADDR (.data)
+
+.data           0x20010000        0x0 load address 0x00000000
+                0x20010000                        _sdata = .
+ *(.data .data.*)
+ *(.sdata .sdata.*)
+                0x20010000                        . = ALIGN (0x4)
+                0x20010000                        _edata = .
+
+.bss            0x20010000        0x0
+                0x20010000                        . = ALIGN (0x4)
+                0x20010000                        _sbss = .
+ *(.bss .bss.*)
+ *(.sbss .sbss.*)
+ *(COMMON)
+                0x20010000                        . = ALIGN (0x4)
+                0x20010000                        _ebss = .
+
+.stack          0x20010000     0x2000
+                0x20010000                        . = ALIGN (0x8)
+                0x20010000                        _sstack = .
+                0x20012000                        . = (. + _stack_size)
+ *fill*         0x20010000     0x2000 
+                0x20012000                        _estack = .
+
+/DISCARD/
+ *(.eh_frame)
+ *(.note.*)
+OUTPUT(build/rv32-bare-metal.elf elf32-littleriscv)
