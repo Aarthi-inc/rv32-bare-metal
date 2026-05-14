@@ -94,23 +94,9 @@ Discarded input sections
  .text          0x00000000        0x0 build/app/fault_handler.o
  .data          0x00000000        0x0 build/app/fault_handler.o
  .bss           0x00000000        0x0 build/app/fault_handler.o
- .debug_line    0x00000000        0x0 build/app/fault_handler.o
- .debug_str     0x00000000       0x8f build/app/fault_handler.o
- .debug_line_str
-                0x00000000       0x55 build/app/fault_handler.o
- .comment       0x00000000       0x23 build/app/fault_handler.o
- .riscv.attributes
-                0x00000000       0x3d build/app/fault_handler.o
  .text          0x00000000        0x0 build/app/main.o
  .data          0x00000000        0x0 build/app/main.o
  .bss           0x00000000        0x0 build/app/main.o
- .debug_line    0x00000000        0x0 build/app/main.o
- .debug_str     0x00000000       0x8f build/app/main.o
- .debug_line_str
-                0x00000000       0x4c build/app/main.o
- .comment       0x00000000       0x23 build/app/main.o
- .riscv.attributes
-                0x00000000       0x3d build/app/main.o
  .text          0x00000000        0x0 build/app/telemetry.o
  .data          0x00000000        0x0 build/app/telemetry.o
  .bss           0x00000000        0x0 build/app/telemetry.o
@@ -124,8 +110,6 @@ Discarded input sections
  .text          0x00000000        0x0 build/startup/crt0.o
  .data          0x00000000        0x0 build/startup/crt0.o
  .bss           0x00000000        0x0 build/startup/crt0.o
- .riscv.attributes
-                0x00000000       0x3b build/startup/crt0.o
  .text          0x00000000        0x0 build/startup/vectors.o
  .data          0x00000000        0x0 build/startup/vectors.o
  .bss           0x00000000        0x0 build/startup/vectors.o
@@ -135,8 +119,8 @@ Discarded input sections
 Memory Configuration
 
 Name             Origin             Length             Attributes
-FLASH            0x20000000         0x00010000         xr
-SRAM             0x20010000         0x00010000         xrw
+FLASH            0x80000000         0x00010000         xr
+SRAM             0x80010000         0x00010000         xrw
 *default*        0x00000000         0xffffffff
 
 Linker script and memory map
@@ -157,37 +141,135 @@ LOAD build/startup/crt0.o
 LOAD build/startup/vectors.o
                 0x00002000                        _stack_size = 0x2000
 
-.text           0x20000000        0x0
+.text           0x80000000      0x168
  *(.text.init)
+ .text.init     0x80000000       0x68 build/startup/crt0.o
+                0x80000000                _start
  *(.text .text.*)
+ .text.trap_handler
+                0x80000068        0x2 build/app/fault_handler.o
+                0x80000068                trap_handler
+ .text.uart_puts
+                0x8000006a       0x28 build/app/main.o
+ .text.uart_print_hex
+                0x80000092       0x52 build/app/main.o
+ .text.startup.main
+                0x800000e4       0x4a build/app/main.o
+                0x800000e4                main
  *(.rodata .rodata.*)
-                0x20000000                        . = ALIGN (0x4)
-                [0x00000000]                      _sidata = LOADADDR (.data)
+ *fill*         0x8000012e        0x2 
+ .rodata.uart_print_hex.str1.4
+                0x80000130       0x36 build/app/main.o
+                                  0x3 (size before relaxing)
+ .rodata.main.str1.4
+                0x80000166       0x36 build/app/main.o
+                0x8000019c                        . = ALIGN (0x4)
+ *fill*         0x80000166        0x2 
 
-.data           0x20010000        0x0 load address 0x00000000
-                0x20010000                        _sdata = .
+.rela.dyn       0x80000168        0x0
+ .rela.text.init
+                0x80000168        0x0 build/app/fault_handler.o
+
+.data           0x80010000        0x4 load address 0x80000168
+                0x80010000                        _sdata = .
  *(.data .data.*)
  *(.sdata .sdata.*)
-                0x20010000                        . = ALIGN (0x4)
-                0x20010000                        _edata = .
+ .sdata.g_data_test
+                0x80010000        0x4 build/app/main.o
+                0x80010000                g_data_test
+                0x80010004                        . = ALIGN (0x4)
+                0x80010004                        _edata = .
+                0x80000168                        _sidata = LOADADDR (.data)
 
-.bss            0x20010000        0x0
-                0x20010000                        . = ALIGN (0x4)
-                0x20010000                        _sbss = .
+.bss            0x80010004        0x4 load address 0x8000016c
+                0x80010004                        . = ALIGN (0x4)
+                0x80010004                        _sbss = .
  *(.bss .bss.*)
  *(.sbss .sbss.*)
+ .sbss.g_bss_test
+                0x80010004        0x4 build/app/main.o
+                0x80010004                g_bss_test
  *(COMMON)
-                0x20010000                        . = ALIGN (0x4)
-                0x20010000                        _ebss = .
+                0x80010008                        . = ALIGN (0x4)
+                0x80010008                        _ebss = .
 
-.stack          0x20010000     0x2000
-                0x20010000                        . = ALIGN (0x8)
-                0x20010000                        _sstack = .
-                0x20012000                        . = (. + _stack_size)
- *fill*         0x20010000     0x2000 
-                0x20012000                        _estack = .
+.stack          0x80010008     0x2000 load address 0x8000016c
+                0x80010008                        . = ALIGN (0x8)
+                0x80010008                        _sstack = .
+                0x80012008                        . = (. + _stack_size)
+ *fill*         0x80010008     0x2000 
+                0x80012008                        _estack = .
 
 /DISCARD/
  *(.eh_frame)
  *(.note.*)
 OUTPUT(build/rv32-bare-metal.elf elf32-littleriscv)
+
+.debug_info     0x00000000      0x23c
+ .debug_info    0x00000000       0x39 build/app/fault_handler.o
+ .debug_info    0x00000039      0x1d2 build/app/main.o
+ .debug_info    0x0000020b       0x31 build/startup/crt0.o
+
+.debug_abbrev   0x00000000      0x190
+ .debug_abbrev  0x00000000       0x2d build/app/fault_handler.o
+ .debug_abbrev  0x0000002d      0x13b build/app/main.o
+ .debug_abbrev  0x00000168       0x28 build/startup/crt0.o
+
+.debug_aranges  0x00000000       0x70
+ .debug_aranges
+                0x00000000       0x20 build/app/fault_handler.o
+ .debug_aranges
+                0x00000020       0x30 build/app/main.o
+ .debug_aranges
+                0x00000050       0x20 build/startup/crt0.o
+
+.debug_rnglists
+                0x00000000       0x68
+ .debug_rnglists
+                0x00000000       0x13 build/app/fault_handler.o
+ .debug_rnglists
+                0x00000013       0x55 build/app/main.o
+
+.debug_line     0x00000000      0x3da
+ .debug_line    0x00000000       0x64 build/app/fault_handler.o
+ .debug_line    0x00000064      0x2a8 build/app/main.o
+ .debug_line    0x0000030c       0xce build/startup/crt0.o
+
+.debug_str      0x00000000      0x161
+ .debug_str     0x00000000      0x161 build/app/fault_handler.o
+                                 0x9c (size before relaxing)
+ .debug_str     0x00000161       0xfe build/app/main.o
+ .debug_str     0x00000161       0x63 build/startup/crt0.o
+
+.debug_line_str
+                0x00000000       0x73
+ .debug_line_str
+                0x00000000       0x73 build/app/fault_handler.o
+                                 0xba (size before relaxing)
+ .debug_line_str
+                0x00000073       0x9f build/app/main.o
+ .debug_line_str
+                0x00000073       0x50 build/startup/crt0.o
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 build/app/fault_handler.o
+                                 0x23 (size before relaxing)
+ .comment       0x00000022       0x23 build/app/main.o
+
+.riscv.attributes
+                0x00000000       0x41
+ .riscv.attributes
+                0x00000000       0x3d build/app/fault_handler.o
+ .riscv.attributes
+                0x0000003d       0x3d build/app/main.o
+ .riscv.attributes
+                0x0000007a       0x3f build/startup/crt0.o
+
+.debug_frame    0x00000000       0x7c
+ .debug_frame   0x00000000       0x20 build/app/fault_handler.o
+ .debug_frame   0x00000020       0x5c build/app/main.o
+
+.debug_loclists
+                0x00000000       0x4d
+ .debug_loclists
+                0x00000000       0x4d build/app/main.o

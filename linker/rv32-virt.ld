@@ -29,8 +29,8 @@ ENTRY(_start)           /* _start in crt0.S is the entry point               */
 
 MEMORY
 {
-    FLASH (rx)  : ORIGIN = 0x20000000, LENGTH = 64K
-    SRAM  (rwx) : ORIGIN = 0x20010000, LENGTH = 64K
+    FLASH (rx)  : ORIGIN = 0x80000000, LENGTH = 64K
+    SRAM  (rwx) : ORIGIN = 0x80010000, LENGTH = 64K
 }
 
 /* Stack size — 8KB. Enough for several levels of nested calls.
@@ -52,22 +52,26 @@ SECTIONS
         . = ALIGN(4);              /* align to 4-byte boundary          */
     } > FLASH
 
-    /* _sidata marks the LMA of .data — the address in Flash where the
-       initialised variable values are stored in the binary.
-       crt0.S reads this as the source address for the copy loop.      */
-    _sidata = LOADADDR(.data);
-
     /* ── .data : initialised global and static variables ───────────────────
-       AT(_sidata) sets the LMA explicitly: stored in FLASH, but the
-       VMA (runtime address) is in SRAM. The linker generates two
-       addresses for this section — crt0.S must copy between them.     */
-    .data : AT(_sidata) {
+       "> SRAM AT > FLASH" = VMA (runtime address) in SRAM,
+                             LMA (stored image) placed right after .text
+                             in FLASH automatically by the linker.
+       This avoids a circular reference: AT(_sidata) before .data is placed
+       would cause the linker to resolve _sidata = 0.
+       _sidata is assigned via LOADADDR() AFTER placement, when the value
+       is known.
+       Reference: GNU ld manual, "Output Section LMA", AT> syntax.      */
+    .data : {
         _sdata = .;                 /* VMA start — copy destination      */
         *(.data .data.*)
         *(.sdata .sdata.*)          /* small data (GP-relative, RISC-V)  */
         . = ALIGN(4);
         _edata = .;                 /* VMA end — stop copying here       */
-    } > SRAM
+    } > SRAM AT > FLASH
+
+    /* Assigned after .data is placed so LOADADDR() returns the correct
+       Flash address. crt0.S copy loop reads from _sidata as source.    */
+    _sidata = LOADADDR(.data);
 
     /* ── .bss : zero-initialised globals and statics ───────────────────────
        .bss has no LMA — there is nothing to store in Flash because the
