@@ -15,7 +15,10 @@
  *
  * Reference: RISC-V Privileged Spec §3.1.15 "mcause", §3.1.16 "mepc"
  */
-void trap_handler(void)
+/* frame[0] = mepc, frame[1] = ra, frame[5] = t0, frame[10] = a0, etc.
+   Day 4: read mcause CSR here and print a diagnostic over UART.      */
+void trap_handler_c(unsigned int *frame)
 {
+    (void)frame;
     while (1) {}
 }

@@ -31,6 +31,9 @@
 volatile int g_data_test = 0xABCD1234;
 volatile int g_bss_test;
 
+/* declared in clint.c — written by timer_isr, read here */
+extern volatile unsigned int g_ticks;
+
 static void uart_putc(char c)
 {
     while (!(UART_LSR & UART_THRE)) {}
@@ -43,28 +46,41 @@ static void uart_puts(const char *s)
         uart_putc(*s++);
 }
 
-static void uart_print_hex(unsigned int v)
+
+/* declared in clint.c */
+void clint_init(void);
+
+static void uart_print_dec(unsigned int v)
 {
-    uart_puts("0x");
-    for (int i = 7; i >= 0; i--) {
-        unsigned int nibble = (v >> (i * 4)) & 0xFu;
-        uart_putc(nibble < 10u ? '0' + nibble : 'a' + nibble - 10u);
-    }
+    char buf[10];
+    int  i = 0;
+    if (v == 0) { uart_putc('0'); return; }
+    while (v) { buf[i++] = '0' + (v % 10); v /= 10; }
+    while (i--) uart_putc(buf[i]);
 }
 
 int main(void)
 {
     uart_puts("Hello from RV32!\r\n");
 
-    uart_puts(".data Test = ");
-    uart_print_hex((unsigned int)g_data_test);
-    uart_puts("\r\n");
+    /* arm the CLINT timer */
+    clint_init();
 
-    uart_puts(".bss Test  = ");
-    uart_print_hex((unsigned int)g_bss_test);
-    uart_puts("\r\n");
+    /* enable machine timer interrupt in mie (bit 7 = MTIE)
+       csrsi only takes a 5-bit immediate — use csrrs with a register instead */
+    unsigned int mtie = (1u << 7);
+    __asm__ volatile ("csrrs zero, mie, %0" : : "r"(mtie));
 
-    while (1) {}
+    unsigned int last_tick = 0;
+    while (1) {
+        unsigned int t = g_ticks;          /* one volatile read */
+        if (t != last_tick) {
+            last_tick = t;
+            uart_puts("tick ");
+            uart_print_dec(t);
+            uart_puts("\r\n");
+        }
+    }
 
     return 0;
 }

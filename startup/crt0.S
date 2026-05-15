@@ -87,8 +87,9 @@ _start:
    
    Reference: RISC-V Privileged Spec, Section 3.1.7 "mtvec"               */
 .setup_trap:
-    la      t0, trap_handler     /* address of our C fault handler          */
-    csrw    mtvec, t0            /* write to mtvec CSR — Direct mode (LSB=0)*/
+    la      t0, _vector_table    /* base address of the vector table        */
+    ori     t0, t0, 1            /* set MODE bit 0 = 1 → Vectored mode      */
+    csrw    mtvec, t0            /* write BASE|1 to mtvec                   */
 
 /* ── Step 5: Enable machine-level interrupts in mstatus ─────────────────────
    mstatus.MIE (bit 3) is the global machine interrupt enable.
