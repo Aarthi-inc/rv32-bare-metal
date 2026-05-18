@@ -15,7 +15,7 @@ OBJCOPY := $(CROSS)-objcopy
 SIZE    := $(CROSS)-size
 
 # ── Directories ───────────────────────────────────────────────────────────────
-SRC_DIRS := startup drivers lib app
+SRC_DIRS := startup drivers/src lib app
 BUILD    := build
 
 # ── Source discovery ──────────────────────────────────────────────────────────
@@ -57,7 +57,7 @@ CFLAGS := \
     -g                      \
     -O2                     \
     -I.                     \
-    -Idrivers               \
+    -Idrivers/include       \
     -Ilib                   \
     -Iapp
 
@@ -83,7 +83,7 @@ LDFLAGS := \
 # Build rules
 # ─────────────────────────────────────────────────────────────────────────────
 
-.PHONY: all clean qemu qemu-debug disasm size
+.PHONY: all clean qemu qemu-pty qemu-debug disasm size
 
 all: $(ELF) size
 
@@ -130,6 +130,20 @@ qemu: $(ELF)
 	    -cpu rv32                  \
 	    -nographic                 \
 	    -bios none                 \
+	    -kernel $(ELF)
+
+# Run QEMU with a PTY serial port — clean separation of UART from your shell.
+# QEMU prints: "char device redirected to /dev/pts/X"
+# Open a second terminal and run: screen /dev/pts/X
+# Everything the firmware sends appears there. Type in that window to send RX.
+# Kill with: Ctrl+A K (inside screen), or kill the QEMU process.
+qemu-pty: $(ELF)
+	qemu-system-riscv32            \
+	    -machine virt              \
+	    -cpu rv32                  \
+	    -display none              \
+	    -bios none                 \
+	    -serial pty                \
 	    -kernel $(ELF)
 
 # Run QEMU and wait for GDB connection on port 3333

@@ -1,24 +1,53 @@
 /*
- * trap_handler — machine-mode trap entry point.
+ * fault_handler.c — machine-mode exception handler
  *
- * mtvec is set to this address in crt0.S (Direct mode, LSBs = 00).
- * The CPU arrives here on ANY trap: illegal instruction, load fault,
- * misaligned access, environment call (ecall), or any interrupt.
- *
- * RISC-V does NOT save registers automatically (unlike ARM Cortex-M).
- * The CPU only saves:
- *   mepc   — address of the instruction that caused the trap
- *   mcause — reason code (bit 31 = interrupt, bits 30:0 = code)
- *   mtval  — faulting address (for load/store faults) or 0
- *
- * We spin here. Week 2: read mcause and print a diagnostic over UART.
+ * Called from trap_entry in vectors.S on any synchronous exception.
+ * Reads mcause and mepc from CSRs, prints a diagnostic, then halts.
  *
  * Reference: RISC-V Privileged Spec §3.1.15 "mcause", §3.1.16 "mepc"
  */
-/* frame[0] = mepc, frame[1] = ra, frame[5] = t0, frame[10] = a0, etc.
-   Day 4: read mcause CSR here and print a diagnostic over UART.      */
+
+#include "uart.h"
+
+/* mcause exception codes — Privileged Spec Table 3.6 (bit 31 = 0 path) */
+static const char *cause_name(unsigned int cause)
+{
+    switch (cause) {
+        case  0: return "instruction address misaligned";
+        case  1: return "instruction access fault";
+        case  2: return "illegal instruction";
+        case  3: return "breakpoint";
+        case  4: return "load address misaligned";
+        case  5: return "load access fault";
+        case  6: return "store address misaligned";
+        case  7: return "store access fault";
+        case  8: return "environment call (U-mode)";
+        case 11: return "environment call (M-mode)";
+        default: return "unknown";
+    }
+}
+
+/*
+ * csrr = CSR Read: copies a CSR into a general-purpose register.
+ * "=r"(var): output constraint — assembler picks any register, stores result.
+ */
 void trap_handler_c(unsigned int *frame)
 {
     (void)frame;
+
+    unsigned int mcause, mepc;
+    __asm__ volatile ("csrr %0, mcause" : "=r"(mcause));
+    __asm__ volatile ("csrr %0, mepc"   : "=r"(mepc));
+
+    uart_puts("\r\n*** TRAP ***\r\n");
+    uart_puts("mcause = ");
+    uart_print_hex(mcause);
+    uart_puts("  (");
+    uart_puts(mcause & 0x80000000u ? "interrupt" : cause_name(mcause));
+    uart_puts(")\r\n");
+    uart_puts("mepc   = ");
+    uart_print_hex(mepc);
+    uart_puts("\r\n");
+
     while (1) {}
 }

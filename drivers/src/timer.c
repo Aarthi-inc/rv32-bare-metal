@@ -1,5 +1,5 @@
 /*
- * clint.c — CLINT timer driver (Core Local INTerruptor)
+ * timer.c — CLINT timer driver (Core Local INTerruptor)
  *
  * The CLINT provides two memory-mapped registers:
  *   mtime     — 64-bit free-running counter, increments at 10 MHz on QEMU virt
@@ -14,14 +14,16 @@
  *            QEMU source: hw/riscv/virt.c  VIRT_CLINT = 0x02000000
  */
 
-#define CLINT_BASE      0x02000000UL
+#include "timer.h"
+
+#define CLINT_BASE   0x02000000UL
 #define MTIMECMP_LO  (*(volatile unsigned int *)(CLINT_BASE + 0x4000))
 #define MTIMECMP_HI  (*(volatile unsigned int *)(CLINT_BASE + 0x4004))
 #define MTIME_LO     (*(volatile unsigned int *)(CLINT_BASE + 0xbff8))
 #define MTIME_HI     (*(volatile unsigned int *)(CLINT_BASE + 0xbffc))
 
-/* 10 MHz clock → 1,000,000 ticks = 100 ms interval */
-#define TIMER_INTERVAL  1000000UL
+/* 10 MHz clock → 300,000,000 ticks = 30 second interval */
+#define TIMER_INTERVAL  300000000UL
 
 /* Shared with main() — must be volatile: written by ISR, read by main */
 volatile unsigned int g_ticks = 0;
@@ -42,33 +44,21 @@ static unsigned long long mtime_read(void)
     return ((unsigned long long)hi << 32) | lo;
 }
 
-/*
- * clint_init — arm the timer for the first tick.
- * Call once from main() before enabling MTIE in mie.
- */
 void clint_init(void)
 {
     unsigned long long now = mtime_read();
     unsigned long long cmp = now + TIMER_INTERVAL;
-    /* write high word first, then low — prevents a spurious early fire */
     MTIMECMP_HI = (unsigned int)(cmp >> 32);
     MTIMECMP_LO = (unsigned int)(cmp & 0xFFFFFFFFUL);
 }
 
-/*
- * timer_isr — called from machine_timer_entry in vectors.S.
- * Re-arms mtimecmp and increments the tick counter.
- */
 void timer_isr(void)
 {
     unsigned long long cmp;
-
-    /* re-arm: advance mtimecmp by one interval */
     cmp  = (unsigned long long)MTIMECMP_HI << 32;
     cmp |= MTIMECMP_LO;
     cmp += TIMER_INTERVAL;
     MTIMECMP_HI = (unsigned int)(cmp >> 32);
     MTIMECMP_LO = (unsigned int)(cmp & 0xFFFFFFFFUL);
-
     g_ticks++;
 }
